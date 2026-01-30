@@ -8,8 +8,8 @@ import time
 # =========================================================
 # 1. CONFIGURATION (Dhyan se apni Keys yahan dalo)
 # =========================================================
-YOUTUBE_API_KEY = "AIzaSyBrrbeM1v326ondrXB9FxbkI7niYJIeiEI"
-GEMINI_API_KEY = "AIzaSyDltbcaXRP2Dvxch_4dgGRf4RdHqGDitCA"
+YOUTUBE_API_KEY = st.secrets["AIzaSyBrrbeM1v326ondrXB9FxbkI7niYJIeiEI"]
+GEMINI_API_KEY = st.secrets["AIzaSyDltbcaXRP2Dvxch_4dgGRf4RdHqGDitCA"]
 
 # Gemini Setup with Error Handling
 try:
@@ -101,4 +101,5 @@ with col_main:
                 with cols[i % 3]:
                     st.image(v['snippet']['thumbnails']['high']['url'])
                     st.caption(v['snippet']['title'][:60])
+
                     st.link_button("Watch", f"https://youtube.com/watch?v={v['id']['videoId']}")
